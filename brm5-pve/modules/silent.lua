@@ -14,13 +14,20 @@ function TargetSizing:applyTargetSizing(model, root, config)
     if root.Size ~= config.TARGET_BOX_SIZE then
         root.Size = config.TARGET_BOX_SIZE
     end
-    local targetTransparency = config.showTargetBox and 0.85 or 1
-    if root.Transparency ~= targetTransparency then
-        root.Transparency = targetTransparency -- If showTargetBox is true, you'll see a faint target box
-    end
-    if not root.CanCollide then
-        root.CanCollide = true
-    end
+	local targetTransparency = config.showTargetBox and 0 or 1
+	if root.Transparency ~= targetTransparency then
+		root.Transparency = targetTransparency
+	end
+
+	-- Make the box red (and glowing)
+	if config.showTargetBox then
+		root.Color = Color3.fromRGB(255, 0, 0)
+		root.Material = Enum.Material.Neon -- Optional: remove this line if you don't want it to glow
+	end
+
+	if not root.CanCollide then
+		root.CanCollide = true
+	end
 end
 
 -- Restores target bounds to their normal size
